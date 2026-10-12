@@ -17,6 +17,8 @@ import HomeAboutTeaser from "@/components/home/HomeAboutTeaser";
 import HomeFinalCtaSection from "@/components/home/HomeFinalCtaSection";
 import { getInsights } from "@/lib/content/queries/insights";
 
+export const revalidate = 60;
+
 const HOME_TITLE =
   "Jabulani Digital — Software and digital systems in Lusaka";
 

@@ -8,6 +8,8 @@ import CaseStudy from "../../../../types/CaseStudy";
 import { getHomeCaseTeaser } from "@/lib/content/homeCaseStudyTeasers";
 import splitWork from "@/lib/content/splitCaseStudiesByWorkType";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = buildPageMetadata({
   title: "Work",
   description:
