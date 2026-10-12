@@ -5,6 +5,7 @@ import SiteChrome from "@/components/layout/SiteChrome";
 import SiteJsonLd from "@/components/seo/SiteJsonLd";
 import { getSiteSettings } from "@/lib/content/queries/site";
 import { getDefaultSiteShell } from "@/lib/content/defaults";
+import { resolveNavigation, resolvePrimaryCta } from "@/lib/content/navigation";
 import { buildSiteMetadata } from "@/lib/seo";
 
 const dmSans = DM_Sans({
@@ -21,7 +22,12 @@ const jetbrains = JetBrains_Mono({
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteSettings = await getSiteSettings();
-  const shell = siteSettings ?? getDefaultSiteShell();
+  const base = siteSettings ?? getDefaultSiteShell();
+  const shell = {
+    ...base,
+    navigation: resolveNavigation(base.navigation),
+    primaryCta: resolvePrimaryCta(base.primaryCta),
+  };
   return buildSiteMetadata(shell.seoDefaults);
 }
 
@@ -31,7 +37,12 @@ export default async function SiteLayout({
   children: React.ReactNode;
 }) {
   const siteSettings = await getSiteSettings();
-  const shell = siteSettings ?? getDefaultSiteShell();
+  const base = siteSettings ?? getDefaultSiteShell();
+  const shell = {
+    ...base,
+    navigation: resolveNavigation(base.navigation),
+    primaryCta: resolvePrimaryCta(base.primaryCta),
+  };
 
   return (
     <html lang="en" data-scroll-behavior="smooth">

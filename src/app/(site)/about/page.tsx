@@ -4,8 +4,8 @@ import ProseContent from "@/components/ui/ProseContent";
 import { getAboutContent } from "@/lib/content/queries/about";
 import { getSiteSettings } from "@/lib/content/queries/site";
 import {
-  getDefaultFounderProfile,
   getDefaultSiteShell,
+  resolveFounderProfile,
 } from "@/lib/content/defaults";
 import AdvantageBlock from "@/components/about/AdvantageBlock";
 import AboutCta from "@/components/about/AboutCta";
@@ -16,7 +16,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "About",
   description:
-    "Investigation before build. Evidence-based implementation after diagnosis.",
+    "Jabulani Digital is based in Lusaka. We help organisations understand a problem, then design and build the digital system that solves it.",
   path: "/about",
 });
 
@@ -26,8 +26,12 @@ export default async function AboutPage() {
     getSiteSettings(),
   ]);
 
-  const data = profile ?? getDefaultFounderProfile();
+  const data = resolveFounderProfile(profile);
   const shell = siteSettings ?? getDefaultSiteShell();
+  const primaryCta = {
+    label: "Start a conversation",
+    href: shell.primaryCta?.href || "/start-a-project",
+  };
 
   return (
     <>
@@ -36,11 +40,11 @@ export default async function AboutPage() {
       <Section variant="light">
         <div className="grid gap-6 md:grid-cols-2">
           <AdvantageBlock
-            title="Investigation advantage"
+            title="How we look at a problem"
             body={data.investigationAdvantage}
           />
           <AdvantageBlock
-            title="Implementation advantage"
+            title="How we build"
             body={data.implementationAdvantage}
           />
         </div>
@@ -60,7 +64,7 @@ export default async function AboutPage() {
         )}
       </Section>
 
-      <AboutCta primaryCta={shell.primaryCta} />
+      <AboutCta primaryCta={primaryCta} />
     </>
   );
 }

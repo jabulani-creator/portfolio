@@ -16,19 +16,19 @@ import {
 export function getDefaultSiteShell(): SiteSettings {
   return {
     _id: "default",
-    siteTitle: "Jabulani",
+    siteTitle: "Jabulani Digital",
     categoryHeadline:
-      "Get found. Get understood. Serve customers better — through websites, digital systems, and automation.",
+      "We diagnose, design and build digital systems that solve real organisational problems.",
     homepageVariant: "diagnostic",
     navigation: [
-      { label: "Case Studies", href: "/case-studies", order: 1 },
-      { label: "Diagnostics", href: "/digital-experience-diagnostic", order: 2 },
-      { label: "How I Work", href: "/how-i-work", order: 3 },
-      { label: "About", href: "/about", order: 4 },
-      { label: "Contact", href: "/start-a-project", order: 5 },
+      { label: "Services", href: "/services", order: 1 },
+      { label: "Work", href: "/case-studies", order: 2 },
+      { label: "Insights", href: "/insights", order: 3 },
+      { label: "How we work", href: "/how-i-work", order: 4 },
+      { label: "About", href: "/about", order: 5 },
     ],
     primaryCta: {
-      label: "Start a Project",
+      label: "Start a conversation",
       href: "/start-a-project",
     },
     contact: {
@@ -37,14 +37,14 @@ export function getDefaultSiteShell(): SiteSettings {
       linkedin: "https://www.linkedin.com/in/jabulani-charinga-33b030222",
     },
     footerCopy:
-      "Digital experience consulting for SME owners and small institutions in Zambia.",
+      "Jabulani Digital — digital solutions and software for organisations in Zambia.",
     localTrustLine:
       "Based in Lusaka — working with Zambian lodges, churches, schools, and SMEs.",
     operatingSince: "2019",
     seoDefaults: {
-      title: "Websites, Digital Systems & Automation in Lusaka — Jabulani",
+      title: "Jabulani Digital — Software and digital systems in Lusaka",
       description:
-        "Websites, digital systems, and automation for businesses and organisations in Lusaka, Zambia.",
+        "Jabulani Digital helps organisations in Zambia understand problems, then design and build the software and digital systems that solve them.",
     },
   };
 }
@@ -165,37 +165,33 @@ export function getDefaultHowIWorkContent(): HowIWorkContent {
   return {
     _id: "default",
     intro:
-      "Every engagement starts with evidence — not assumptions. The diagnostic maps how customers discover, evaluate, and contact your business, then ranks what to fix first.",
+      "We do not take an order and start coding. We understand the organisation, find the actual problem, then design and build the system that fixes it.",
     processSteps: [
-      {
-        order: 1,
-        title: "Discovery call",
-        description:
-          "Confirm scope, access, and what success looks like for your business.",
-      },
-      {
-        order: 2,
-        title: "Investigation",
-        description:
-          "Audit the customer journey, website, listings, reviews, and competitors.",
-      },
+      { order: 1, title: "Observe", description: "Understand the organisation." },
+      { order: 2, title: "Question", description: "Challenge assumptions." },
       {
         order: 3,
-        title: "Synthesis",
-        description:
-          "Rank revenue leaks and produce a prioritized action plan.",
+        title: "Investigate",
+        description: "Research customers, processes and context.",
       },
+      { order: 4, title: "Diagnose", description: "Find the actual problem." },
       {
-        order: 4,
-        title: "Walkthrough",
-        description:
-          "90-minute live call to review findings and answer questions.",
+        order: 5,
+        title: "Design",
+        description: "Design the experience and the solution.",
       },
+      { order: 6, title: "Build", description: "Turn it into working software." },
+      {
+        order: 7,
+        title: "Explain",
+        description: "Make the decisions understandable.",
+      },
+      { order: 8, title: "Improve", description: "Learn from what happens next." },
     ],
     scopeBoundaryLine:
-      "Broader business issues sometimes surface during a diagnostic — operations, staffing, pricing. Those are noted honestly, but they are not the product being sold today. The product is a digital experience diagnostic with defined deliverables.",
+      "A conversation can surface problems that are not a website, a logo, or a piece of software. We say so. The work we take on is the digital experience, the brand, the system, or the automation that actually closes the gap.",
     buildFollowOnSummary:
-      "If the diagnostic shows a build is the right fix — website, booking flow, review workflow — that work is scoped separately, based on evidence from the investigation.",
+      "If people do the same thing repeatedly, the system should probably do it. When a build is the right next step, we scope it from what we learned — not from a menu of packages.",
   };
 }
 
@@ -207,13 +203,41 @@ export function getDefaultFounderProfile(): FounderProfile {
     _id: "default",
     founderName: "Jabulani Charinga",
     headline:
-      "I don't just build websites. I investigate why your digital presence isn't working, then build the solution based on evidence.",
+      "Jabulani Digital helps organisations understand problems, design better digital experiences, and build the software and systems that solve them.",
     investigationAdvantage:
-      "Before recommending a single line of code, I map how real customers move through your digital touchpoints — where they hesitate, what they cannot find, and who they choose instead.",
+      "Before we recommend a build, we look at how customers and staff actually move — where they hesitate, what they cannot find, and which step is still happening on paper or in a chat thread.",
     implementationAdvantage:
-      "When a build is the right fix, I implement it myself. Diagnosis and development stay connected — you are not handed off between a consultant and a developer who never saw the evidence.",
+      "When a build is the right fix, we design and build it. Diagnosis and development stay in the same conversation, so the system matches the problem we named.",
     credibilityCopy:
-      "Based in Lusaka, Zambia. Working with SME owners and small institutions who need clarity before they spend money on another website that changes nothing.",
+      "Based in Lusaka. Jabulani Charinga leads the work with Zambian businesses, churches, and institutions that need clarity before they spend money on another website that changes nothing.",
+  };
+}
+
+const STALE_HOW_I_WORK = /Discovery call|diagnostic maps how customers|product being sold today/i;
+const STALE_ABOUT = /I don't just build|I map how real|I implement it myself/i;
+
+/** Published Sanity copy can still be the old first-person diagnostic. Use the firm voice until it is rewritten in Studio. */
+export function resolveHowIWorkContent(content: HowIWorkContent | null): HowIWorkContent {
+  const fallback = getDefaultHowIWorkContent();
+  if (!content?.intro) return fallback;
+  const titles = (content.processSteps ?? []).map((step) => step.title).join(" ");
+  if (STALE_HOW_I_WORK.test(`${content.intro} ${titles} ${content.scopeBoundaryLine ?? ""}`)) {
+    return fallback;
+  }
+  return content;
+}
+
+export function resolveFounderProfile(profile: FounderProfile | null): FounderProfile {
+  const fallback = getDefaultFounderProfile();
+  if (!profile?.headline) return { ...fallback, ...profile, headline: fallback.headline };
+  const blob = `${profile.headline} ${profile.investigationAdvantage ?? ""} ${profile.implementationAdvantage ?? ""}`;
+  if (!STALE_ABOUT.test(blob)) return profile;
+  return {
+    ...profile,
+    headline: fallback.headline,
+    investigationAdvantage: fallback.investigationAdvantage,
+    implementationAdvantage: fallback.implementationAdvantage,
+    credibilityCopy: profile.credibilityCopy?.trim() || fallback.credibilityCopy,
   };
 }
 

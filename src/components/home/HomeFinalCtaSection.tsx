@@ -19,10 +19,11 @@ export default function HomeFinalCtaSection({ primaryCta, contact }: Props) {
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <h2 className="font-display text-2xl font-bold text-white md:text-3xl">
-            Have something you&apos;re trying to build?
+            Have a problem you want to solve?
           </h2>
           <p className="mt-3 text-sm text-white/70">
-            Tell me what you&apos;re trying to achieve.
+            Tell us what&apos;s happening. We&apos;ll help you figure out what the
+            solution should be.
           </p>
           <div className="mt-6">
             <PrimaryCta cta={primaryCta} variant="inverse" />
@@ -37,7 +38,7 @@ export default function HomeFinalCtaSection({ primaryCta, contact }: Props) {
             href="/digital-experience-diagnostic"
             className="mt-6 inline-flex items-center justify-center rounded-full border border-white px-5 py-2.5 text-xs font-semibold uppercase tracking-wide text-white transition hover:bg-white hover:text-cd-txt"
           >
-            Explore the diagnostic
+            Request a digital diagnostic
           </Link>
         </div>
       </div>

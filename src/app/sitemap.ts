@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getCaseStudies } from "@/lib/content/queries/caseStudies";
+import { getInsightSlugs } from "@/lib/content/insights";
 import { getSiteUrl } from "@/lib/seo";
 import {
   caseStudySitemapPriority,
@@ -29,5 +30,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: caseStudySitemapPriority(study),
     }));
 
-  return [...staticEntries, ...caseStudyEntries];
+  const insightEntries: MetadataRoute.Sitemap = getInsightSlugs().map((slug) => ({
+    url: `${base}/insights/${slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  return [...staticEntries, ...caseStudyEntries, ...insightEntries];
 }

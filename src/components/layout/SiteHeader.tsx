@@ -16,14 +16,15 @@ type Props = {
 };
 
 const defaultNav = [
-  { label: "Case Studies", href: "/case-studies", order: 1 },
-  { label: "Diagnostics", href: "/digital-experience-diagnostic", order: 2 },
-  { label: "How I Work", href: "/how-i-work", order: 3 },
-  { label: "About", href: "/about", order: 4 },
-  { label: "Contact", href: "/start-a-project", order: 5 },
+  { label: "Services", href: "/services", order: 1 },
+  { label: "Work", href: "/case-studies", order: 2 },
+  { label: "Insights", href: "/insights", order: 3 },
+  { label: "How we work", href: "/how-i-work", order: 4 },
+  { label: "About", href: "/about", order: 5 },
 ];
 
 export default function SiteHeader({
+  siteTitle,
   navigation,
   primaryCta,
   variant = "default",
@@ -31,6 +32,8 @@ export default function SiteHeader({
   const [open, setOpen] = useState(false);
   const overlay = variant === "hero-overlay" || variant === "hero-overlay-solid";
   const overlaySolid = variant === "hero-overlay-solid";
+  const wordmark =
+    !siteTitle || siteTitle === "Jabulani" ? "Jabulani Digital" : siteTitle;
   const items =
     navigation.length > 0
       ? [...navigation].sort((a, b) => a.order - b.order).slice(0, 5)
@@ -72,9 +75,9 @@ export default function SiteHeader({
           href="/"
           className={logoClass}
           onClick={() => setOpen(false)}
-          title="Jabulani — websites, digital systems & automation"
+          title="Jabulani Digital — diagnose, design and build"
         >
-          {overlay && !overlaySolid ? "← Home" : "Jabulani"}
+          {overlay && !overlaySolid ? "← Home" : wordmark}
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex lg:gap-8">

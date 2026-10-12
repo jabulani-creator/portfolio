@@ -46,8 +46,17 @@ export default function SiteFooter({
                 WhatsApp
               </a>
             )}
+            <Link href="/services" className="hover:text-cd-txt">
+              Services
+            </Link>
             <Link href="/case-studies" className="hover:text-cd-txt">
               Work
+            </Link>
+            <Link href="/insights" className="hover:text-cd-txt">
+              Insights
+            </Link>
+            <Link href="/how-i-work" className="hover:text-cd-txt">
+              How we work
             </Link>
             <Link href="/about" className="hover:text-cd-txt">
               About

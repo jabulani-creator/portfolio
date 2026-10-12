@@ -28,7 +28,7 @@ export default function MirrorPainSection() {
       <p className="mt-8 text-sm font-semibold text-cd-txt">
         If you recognize the problem,{" "}
         <Link href="/start-a-project" className="underline-offset-4 hover:underline">
-          let&apos;s talk
+          start a conversation
         </Link>
         .
       </p>
