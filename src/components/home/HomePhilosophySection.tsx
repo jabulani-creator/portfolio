@@ -9,11 +9,11 @@ type Props = {
 
 export default function HomePhilosophySection({ primaryCta }: Props) {
   return (
-    <Section variant="default" className="py-12 md:py-16">
-      <h2 className="max-w-2xl text-2xl font-bold tracking-tight text-cd-txt md:text-3xl">
+    <Section variant="default" className="py-16 md:py-24">
+      <h2 className="max-w-2xl text-2xl font-bold leading-snug tracking-tight text-cd-txt md:text-3xl">
         The problem isn&apos;t always the website.
       </h2>
-      <p className="mt-4 max-w-2xl text-sm text-cd-shade md:text-base">
+      <p className="mt-6 max-w-2xl text-base leading-relaxed text-cd-shade">
         Sometimes the solution is a website. Sometimes it is a brand, a booking
         system, custom software, or automation. Sometimes it is all of them.
         Diagnose before you build.
@@ -21,7 +21,7 @@ export default function HomePhilosophySection({ primaryCta }: Props) {
       <div className="mt-10 grid gap-6 md:grid-cols-2">
         <article className="studio-card flex flex-col">
           <h3 className="font-semibold text-cd-txt">Have a problem you want to solve?</h3>
-          <p className="mt-2 flex-1 text-sm text-cd-shade">
+          <p className="mt-4 flex-1 text-base leading-relaxed text-cd-shade">
             Tell us what&apos;s happening. We&apos;ll help you figure out what the
             solution should be.
           </p>
@@ -29,7 +29,7 @@ export default function HomePhilosophySection({ primaryCta }: Props) {
         </article>
         <article className="studio-card flex flex-col">
           <h3 className="font-semibold text-cd-txt">Not sure what you need?</h3>
-          <p className="mt-2 flex-1 text-sm text-cd-shade">
+          <p className="mt-4 flex-1 text-base leading-relaxed text-cd-shade">
             Start with a digital diagnostic — journeys, presence, and where work
             is getting stuck — before spending on the wrong build.
           </p>

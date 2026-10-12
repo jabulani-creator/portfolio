@@ -10,7 +10,7 @@ export default function CaseStudyApproachSection({ marketing }: Props) {
     <CaseStudyMarketingSection
       id="cs-approach"
       eyebrow="Method"
-      title="How this was approached"
+      title="How we approached the project"
       intro={marketing.approachTitle}
       variant="light"
     >

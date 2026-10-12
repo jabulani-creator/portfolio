@@ -78,6 +78,9 @@ export default function HomeEnquiryForm({ contact }: Props) {
       <button type="submit" className="pill-btn mt-4 w-full">
         Send
       </button>
+      <p className="mt-3 text-xs leading-relaxed text-cd-shade">
+        We use this only to reply to your enquiry. We do not add you to a mailing list.
+      </p>
       {sent ? (
         <p className="mt-3 text-xs text-cd-shade">
           Your email app should open with this note. If it does not, write to {contact.email}.

@@ -12,33 +12,48 @@ type Props = {
   localTrustLine?: string;
 };
 
+const tags = [
+  { label: "System reviews", href: "/services/digital-diagnostics" },
+  { label: "Design & branding", href: "/services/brand-and-identity" },
+  { label: "Websites & apps", href: "/services/digital-experience" },
+  { label: "Business software", href: "/services/business-software" },
+  { label: "Automation & AI", href: "/services/automation-and-ai" },
+];
+
 export default function EditorialHeroSection({
   primaryCta,
   contact,
   localTrustLine,
 }: Props) {
   return (
-    <Section variant="default" className="pt-14 pb-8 md:pt-20 md:pb-10">
-      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div>
+    <Section
+      variant="default"
+      className="!flex !min-h-[calc(100dvh-4rem)] !flex-col !justify-center !py-8 md:!py-10"
+    >
+      <div className="grid min-w-0 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="min-w-0">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-cd-shade">
             Jabulani Digital · Lusaka
           </p>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-[1.08] tracking-tight text-cd-txt md:text-5xl lg:text-6xl">
-            We solve business problems with software, design and digital systems.
+          <h1 className="mt-6 max-w-3xl font-display text-4xl font-bold leading-[1.15] tracking-tight text-cd-txt md:text-5xl lg:text-6xl">
+            Digital systems that stop the work from breaking.
           </h1>
-          <p className="studio-body mt-5 max-w-2xl text-base md:text-lg">
-            We help organisations understand where customers, information and internal
-            processes are getting stuck — then we design and build digital solutions
-            that make things work better.
+          <p className="mt-6 max-w-xl text-lg font-medium leading-relaxed text-cd-txt">
+            So you can serve more customers, with less of the same task done by hand.
           </p>
-          <p className="mt-5 max-w-2xl text-sm font-medium text-cd-txt md:text-base">
-            Get found. Get understood. Serve customers better.
-          </p>
-          <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-cd-shade md:text-xs">
-            Digital experience · Brand & identity · Business software · Automation & AI · Diagnostics
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <ul className="mt-8 flex max-w-full flex-wrap gap-3">
+            {tags.map((tag) => (
+              <li key={tag.href}>
+                <Link
+                  href={tag.href}
+                  className="inline-flex rounded-full border border-cd-border bg-white px-3 py-1.5 text-[11px] font-medium uppercase tracking-wide text-cd-txt"
+                >
+                  {tag.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 hidden flex-col gap-3 sm:flex-row sm:flex-wrap md:flex">
             <Link href={primaryCta.href || "/start-a-project"} className="pill-btn w-full text-center sm:w-auto">
               {primaryCta.label || "Start a conversation"}
             </Link>
@@ -50,14 +65,16 @@ export default function EditorialHeroSection({
             </Link>
           </div>
           {localTrustLine ? (
-            <p className="mt-6 text-xs text-cd-shade">{localTrustLine}</p>
+            <p className="mt-6 hidden text-xs text-cd-shade md:block">{localTrustLine}</p>
           ) : (
-            <p className="mt-6 text-xs text-cd-shade">
+            <p className="mt-6 hidden text-xs text-cd-shade md:block">
               Based in Lusaka · Working with Zambian businesses and organisations
             </p>
           )}
         </div>
-        <HomeEnquiryForm contact={contact} />
+        <div className="hidden lg:block">
+          <HomeEnquiryForm contact={contact} />
+        </div>
       </div>
     </Section>
   );

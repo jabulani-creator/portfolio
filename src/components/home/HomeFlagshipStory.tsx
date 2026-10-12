@@ -2,56 +2,57 @@ import Link from "next/link";
 import Image from "next/image";
 import Section from "@/components/ui/Section";
 import type CaseStudy from "../../../types/CaseStudy";
+import { orderHomeCaseStudies } from "@/lib/content/homeCaseStudyOrder";
 import { getHomeCaseTeaser } from "@/lib/content/homeCaseStudyTeasers";
+import { caseStudyVisual } from "@/lib/content/caseStudyVisual";
 
 type Props = {
   caseStudies: CaseStudy[];
 };
 
+export function pickFlagshipStudy(caseStudies: CaseStudy[]): CaseStudy | undefined {
+  const ordered = orderHomeCaseStudies(caseStudies);
+  return ordered.find((item) => item.featured) ?? ordered[0];
+}
+
 export default function HomeFlagshipStory({ caseStudies }: Props) {
-  const study =
-    caseStudies.find((item) => item.slug === "emmasdale-sda-church") ??
-    caseStudies.find((item) => item.featured) ??
-    caseStudies[0];
+  const study = pickFlagshipStudy(caseStudies);
   if (!study) return null;
 
   const teaser = getHomeCaseTeaser(study.slug);
   const headline =
     teaser?.selectedHeadline ?? study.oneLineThesis ?? study.excerpt ?? study.title;
+  const visual = caseStudyVisual(study);
 
   return (
-    <Section className="py-12 md:py-16">
+    <Section className="py-16 md:py-24">
       <p className="font-mono text-[10px] uppercase tracking-wide text-cd-shade">
-        Flagship
+        Selected work
       </p>
-      <h2 className="mt-2 max-w-2xl font-display text-2xl font-bold text-cd-txt md:text-3xl">
-        {headline}
-      </h2>
-      <div className="mt-8 grid items-center gap-8 lg:grid-cols-2">
-        <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-cd-border bg-cd-bck2">
-          {study.heroImage ? (
+      <div className="mt-8 grid min-w-0 items-center gap-8 lg:grid-cols-2 lg:gap-14">
+        <Link
+          href={`/case-studies/${study.slug}`}
+          className="group relative block min-w-0 aspect-[16/10] overflow-hidden rounded-xl border border-cd-border bg-cd-bck2"
+        >
+          {visual ? (
             <Image
-              src={study.heroImage}
-              alt={study.heroImageAlt?.trim() || study.title}
+              src={visual.src}
+              alt={visual.alt}
               fill
-              className="object-cover object-top"
+              className="object-cover object-top transition duration-500 group-hover:scale-[1.02]"
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
           ) : (
-            <div className="flex h-full items-center justify-center px-6 text-center text-sm text-cd-shade">
-              {study.title}
-            </div>
+            <span className="absolute inset-0 flex items-center justify-center font-display text-4xl font-bold text-cd-border">
+              {study.title.slice(0, 1)}
+            </span>
           )}
-        </div>
-        <div>
-          <p className="font-mono text-[10px] uppercase tracking-wide text-cd-shade">
+        </Link>
+        <div className="min-w-0">
+          <h2 className="font-display text-2xl font-bold text-cd-txt md:text-3xl">
             {study.title}
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-cd-shade md:text-base">
-            {teaser?.selectedBody ||
-              study.excerpt ||
-              "A real organisation, a real workflow, and a system built around how the work actually happens."}
-          </p>
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-cd-shade md:text-lg">{headline}</p>
           <Link
             href={`/case-studies/${study.slug}`}
             className="mt-6 inline-block text-sm font-semibold text-cd-txt underline-offset-4 hover:underline"

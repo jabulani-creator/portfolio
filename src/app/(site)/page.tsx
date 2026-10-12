@@ -7,8 +7,8 @@ import HomeNameStrip from "@/components/home/HomeNameStrip";
 import HomeFlagshipStory from "@/components/home/HomeFlagshipStory";
 import HomeWhatIBuildSection from "@/components/home/HomeWhatIBuildSection";
 import HomeInsightsGrid from "@/components/home/HomeInsightsGrid";
-import HomeProductShots from "@/components/home/HomeProductShots";
 import HomePhilosophySection from "@/components/home/HomePhilosophySection";
+import { pickFlagshipStudy } from "@/components/home/HomeFlagshipStory";
 import HomeMethodSection from "@/components/home/HomeMethodSection";
 import HomeProblemStoriesSection from "@/components/home/HomeProblemStoriesSection";
 import InvestigatedBusinessesSection from "@/components/home/InvestigatedBusinessesSection";
@@ -55,6 +55,7 @@ export default async function Home() {
     label: "Start a conversation",
     href: shell.primaryCta?.href || "/start-a-project",
   };
+  const flagship = pickFlagshipStudy(caseStudies);
 
   return (
     <>
@@ -67,10 +68,12 @@ export default async function Home() {
       <HomeFlagshipStory caseStudies={caseStudies} />
       <HomeWhatIBuildSection />
       <HomeInsightsGrid insights={insights} />
-      <HomeProductShots caseStudies={caseStudies} />
       <HomeMethodSection />
       <HomePhilosophySection primaryCta={primaryCta} />
-      <InvestigatedBusinessesSection caseStudies={caseStudies} />
+      <InvestigatedBusinessesSection
+        caseStudies={caseStudies}
+        excludeSlug={flagship?.slug}
+      />
       <HomeProblemStoriesSection caseStudies={caseStudies} />
       <MirrorPainSection />
       <HomeAboutTeaser />

@@ -46,6 +46,11 @@ export type CaseStudyStoryLayer = {
   journeyFootnote?: string;
   fixLayers?: string[];
   fixFootnote?: string;
+  glanceLead?: string;
+  glanceAudiences?: { label: string; title: string; items: string[] }[];
+  challengeTitle?: string;
+  challengeIntro?: string;
+  challengeCards?: { title: string; tags: string[]; before: string; now: string }[];
   recommendationHeadline?: string;
   blueprintMonospace?: string;
   outcomeRows?: OutcomeShiftRow[];
@@ -138,6 +143,65 @@ const emmasdaleStory: CaseStudyStoryLayer = {
     "Digital forms & reports",
     "Role-based dashboard",
     "Mobile-first rhythm",
+  ],
+  glanceLead:
+    "Church information lived across Facebook, WhatsApp, and paper. We built one mobile-first platform that gives visitors, members, and leaders each a clear place to go.",
+  glanceAudiences: [
+    {
+      label: "Visitors",
+      title: "Find what's on, from anywhere",
+      items: [
+        "Weekly bulletin from one link",
+        "Daily reading and Sabbath School",
+        "Sermons and announcements",
+      ],
+    },
+    {
+      label: "Members",
+      title: "Pray together, privately when needed",
+      items: [
+        "Public prayer wall",
+        "Anonymous and confidential requests",
+        "Requests routed to a care inbox",
+      ],
+    },
+    {
+      label: "Leaders",
+      title: "Run church admin from a phone",
+      items: [
+        "Quarterly departmental reports",
+        "Digital forms for camps and documents",
+        "Staff care inbox with status",
+      ],
+    },
+  ],
+  challengeTitle: "Church life ran on chats, paper, and chasing people",
+  challengeIntro: "Four documented frictions, and the decision that answered each one.",
+  challengeCards: [
+    {
+      title: "Reports ran on paper and WhatsApp chasing",
+      tags: ["Leaders"],
+      before: "Quarterly figures depended on paper, office visits, and reminders in group chats.",
+      now: "Mobile-friendly staff dashboard, starting with quarterly departmental reports.",
+    },
+    {
+      title: "Church life stopped at the door",
+      tags: ["Public"],
+      before: "The bulletin and spiritual content were easy to miss if you were away or unwell.",
+      now: "One bulletin link, daily reading, sermons, and announcements available all week.",
+    },
+    {
+      title: "Prayer requests had nowhere to go",
+      tags: ["Members", "Leaders"],
+      before: "Requests vanished into private messages, and sensitive needs still needed confidentiality.",
+      now: "A public prayer wall, plus anonymous and confidential paths to a staff care inbox.",
+    },
+    {
+      title: "Every request started from scratch",
+      tags: ["Leaders"],
+      before: "Each camp, event, or document need meant a new form, chat, or paper stack.",
+      now: "Reusable platform forms and structured intakes for repeatable church operations.",
+    },
   ],
   recommendationHeadline:
     "A digital hub for worship, community, and church operations — on one platform.",

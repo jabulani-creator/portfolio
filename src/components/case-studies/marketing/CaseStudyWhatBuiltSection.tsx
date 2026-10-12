@@ -1,77 +1,46 @@
 import Image from "next/image";
-import type CaseStudy from "../../../../types/CaseStudy";
-import type { CaseStudyPageModel } from "../../../../types/CaseStudyV2";
-import { CaseStudyMarketingSection } from "./caseStudyMarketingSection";
+import type { CaseStudyWhatBuiltSection as BuiltBlock } from "../../../../types/CaseStudyV2";
 
 type Props = {
-  caseStudy: CaseStudy;
-  marketing: CaseStudyPageModel;
+  blocks: BuiltBlock[];
 };
 
-export default function CaseStudyWhatBuiltSection({ caseStudy, marketing }: Props) {
-  const blocks = marketing.whatBuilt.filter((b) => b.title?.trim() && b.body?.trim());
-
-  if (!blocks.length) {
-    return null;
-  }
+/** Extra product screens. A single screenshot stays in the hero, so this stays hidden. */
+export default function CaseStudyWhatBuiltSection({ blocks }: Props) {
+  const shots = blocks.filter((block) => block.imageUrl && block.title?.trim());
+  if (!shots.length) return null;
 
   return (
-    <CaseStudyMarketingSection
-      id="cs-built"
-      eyebrow="Product"
-      title="What I built"
-      intro="Selected product surfaces — how each part of the platform works in practice."
-      variant="light"
-    >
-      <div className="space-y-16">
-        {blocks.map((block, index) => {
-          const imageSrc = block.imageUrl ?? (index === 0 ? caseStudy.heroImage : undefined);
-          const imageAlt =
-            block.imageAlt?.trim() ||
-            block.caption?.trim() ||
-            `${block.title} — ${caseStudy.title}`;
-          return (
-            <article
-              key={`${block.title}-${index}`}
-              className="grid gap-8 lg:grid-cols-2 lg:items-center"
-            >
-              <div className={index % 2 === 1 ? "lg:order-2" : ""}>
-                <h3 className="font-display text-xl font-bold text-cd-txt md:text-2xl">
-                  {block.title}
-                </h3>
-                <p className="studio-body mt-4">{block.body}</p>
-              </div>
-              <figure
-                className={`m-0 ${index % 2 === 1 ? "lg:order-1" : ""}`}
-              >
-                <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-cd-border bg-cd-bck2">
-                  {imageSrc ? (
-                    <Image
-                      src={imageSrc}
-                      alt={imageAlt}
-                      fill
-                      className="object-cover object-top"
-                      sizes="(max-width: 1024px) 100vw, 560px"
-                    />
-                  ) : (
-                    <div className="flex h-full flex-col items-center justify-center gap-2 px-6 text-center text-xs text-cd-shade">
-                      <span>Screenshot placeholder</span>
-                      <span className="max-w-xs text-[11px] leading-relaxed">
-                        In Studio: Story → What I built → this row → Screenshot
-                      </span>
-                    </div>
-                  )}
-                </div>
-                {(block.caption?.trim()) && (
-                  <figcaption className="mt-3 text-center text-xs text-cd-shade lg:text-left">
-                    {block.caption.trim()}
-                  </figcaption>
-                )}
-              </figure>
-            </article>
-          );
-        })}
+    <section className="bg-cd-bck2">
+      <div className="mx-auto w-11/12 max-w-6xl space-y-16 py-14 md:py-20">
+        <div>
+          <p className="studio-eyebrow">The product</p>
+          <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-cd-txt md:text-3xl">
+            More of what shipped
+          </h2>
+        </div>
+        {shots.map((block) => (
+          <figure key={block.title} className="m-0">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-cd-border bg-white shadow-sm">
+              <Image
+                src={block.imageUrl!}
+                alt={block.imageAlt?.trim() || block.caption?.trim() || block.title || "Product screenshot"}
+                fill
+                className="object-contain object-top"
+                sizes="(max-width: 768px) 100vw, 1152px"
+              />
+            </div>
+            <figcaption className="mt-4 max-w-2xl">
+              {block.title && (
+                <p className="font-semibold text-cd-txt">{block.title}</p>
+              )}
+              <p className="mt-1 text-sm leading-relaxed text-cd-shade">
+                {block.caption?.trim() || block.body}
+              </p>
+            </figcaption>
+          </figure>
+        ))}
       </div>
-    </CaseStudyMarketingSection>
+    </section>
   );
 }

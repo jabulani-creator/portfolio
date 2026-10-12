@@ -42,7 +42,7 @@ export default function FounderIntro({ profile }: Props) {
           )}
         </div>
         <div>
-          <p className="studio-eyebrow">About</p>
+          <p className="studio-eyebrow">Who we are</p>
           <p className="mt-2 text-sm font-semibold text-cd-shade">{name}</p>
           <h1 className="studio-headline mt-4">{profile.headline}</h1>
         </div>

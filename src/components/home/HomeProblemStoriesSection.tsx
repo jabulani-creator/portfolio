@@ -20,7 +20,7 @@ export default function HomeProblemStoriesSection({ caseStudies }: Props) {
       <p className="studio-body mt-4 max-w-2xl">
         Short stories from client work — old process, what we built, and what changed.
       </p>
-      <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
         {stories.map((story, index) => (
           <ProblemStoryCatalogCard
             key={story.globalKey}

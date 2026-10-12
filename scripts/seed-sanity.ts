@@ -44,6 +44,9 @@ async function main() {
   const { buildNikwisaCaseStudyDocument } = await import(
     "./seed/case-studies/nikwisa"
   );
+  const { buildRoadstarCaseStudyDocument } = await import(
+    "./seed/case-studies/roadstar"
+  );
 
   const client = createClient({
     projectId,
@@ -60,10 +63,17 @@ async function main() {
     [key: string]: unknown;
   };
 
+  const only = process.env.SEED_ONLY?.trim().toLowerCase();
   const documents: CaseStudySeedDocument[] = [
     buildEmmasdaleCaseStudyDocument({ isPublished: publish }) as CaseStudySeedDocument,
     buildNikwisaCaseStudyDocument({ isPublished: publish }) as CaseStudySeedDocument,
-  ];
+    buildRoadstarCaseStudyDocument({ isPublished: publish }) as CaseStudySeedDocument,
+  ].filter((doc) => !only || doc._id.toLowerCase().includes(only));
+
+  if (documents.length === 0) {
+    console.error(`SEED_ONLY=${only} matched no case studies.`);
+    process.exit(1);
+  }
 
   for (const doc of documents) {
     const result = await client.createOrReplace(doc);
@@ -73,7 +83,10 @@ async function main() {
   }
 
   console.log(
-    "\nDone. Emmasdale: open /admin → Case Study → Emmasdale → add hero, What I built screenshots, optional card images → Publish."
+    "\nDone. Open /admin → Case Study. Add hero and What I built screenshots, then Publish."
+  );
+  console.log(
+    "  Roadstar is seeded as text only (slug roadstar). It stays off the public site until you publish it."
   );
   console.log(
     "  Manual only: heroImage, whatBuilt[].image, storyThreads[].cardImage, proofMedia[], seoTitle/seoDescription, quote attribution."

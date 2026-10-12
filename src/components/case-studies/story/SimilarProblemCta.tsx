@@ -11,16 +11,21 @@ type Props = {
 
 export default function SimilarProblemCta({ primaryCta, next }: Props) {
   return (
-    <Section variant="default" className="section-rule pb-20">
+    <Section variant="default" className="section-rule pb-28 md:pb-20">
       <div className="rounded-2xl bg-cd-txt px-8 py-14 text-center text-white md:px-16">
         <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
-          Have a similar problem?
+          Have a similar problem in your organisation?
         </h2>
-        <p className="mx-auto mt-4 max-w-lg text-sm text-white/70">
-          Your website might not be the problem. The customer journey might be.
+        <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/70">
+          Whether you need a better public website, clearer communication, or a digital system
+          that supports how the organisation works, let&apos;s discuss what is not working and
+          what a practical solution could look like.
         </p>
         <div className="mt-8 flex justify-center">
-          <PrimaryCta cta={primaryCta} variant="inverse" />
+          <PrimaryCta
+            cta={{ ...primaryCta, label: "Discuss your project" }}
+            variant="inverse"
+          />
         </div>
         {next && (
           <Link

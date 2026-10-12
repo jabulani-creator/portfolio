@@ -24,7 +24,6 @@ export default function RankedLeaksSection({
       <ul className="mt-10 space-y-8">
         {leaks.map((problem, index) => {
           const score = frictionScore(problem, index);
-          const bar = "█".repeat(Math.round(score)) + "░".repeat(10 - Math.round(score));
           return (
             <li key={problem.title ?? index} className="studio-card">
               <p className="mono-index">[ {String(index + 1).padStart(2, "0")} ]</p>
@@ -40,12 +39,7 @@ export default function RankedLeaksSection({
                 <p className="font-mono text-[10px] uppercase tracking-wide text-cd-shade">
                   Impact priority
                 </p>
-                <p
-                  className="mt-2 font-mono text-sm tracking-wider text-cd-txt"
-                  aria-label={`Priority ${score} out of 10`}
-                >
-                  {bar}
-                </p>
+                <p className="mt-2 text-sm text-cd-txt">Priority {score} of 10</p>
               </div>
             </li>
           );

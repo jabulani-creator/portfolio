@@ -7,6 +7,7 @@ import {
   NavigationItem,
   PrimaryCta as PrimaryCtaType,
 } from "../../../types/SiteSettings";
+import { FIRM_NAVIGATION } from "@/lib/content/navigation";
 
 type Props = {
   siteTitle: string;
@@ -15,13 +16,7 @@ type Props = {
   variant?: "default" | "hero-overlay" | "hero-overlay-solid";
 };
 
-const defaultNav = [
-  { label: "Services", href: "/services", order: 1 },
-  { label: "Work", href: "/case-studies", order: 2 },
-  { label: "Insights", href: "/insights", order: 3 },
-  { label: "How we work", href: "/how-i-work", order: 4 },
-  { label: "About", href: "/about", order: 5 },
-];
+const defaultNav = FIRM_NAVIGATION;
 
 export default function SiteHeader({
   siteTitle,
@@ -43,12 +38,12 @@ export default function SiteHeader({
     ? overlaySolid
       ? "fixed inset-x-0 top-0 z-50 border-b border-cd-border bg-cd-bck2/95 backdrop-blur-md"
       : "fixed inset-x-0 top-0 z-50 border-b border-white/15 bg-transparent"
-    : "sticky top-0 z-50 border-b border-cd-border bg-cd-bck2/90 backdrop-blur-md";
+    : "fixed inset-x-0 top-0 z-50 border-b border-cd-border bg-cd-bck2/95 shadow-sm backdrop-blur-md";
 
   const logoClass =
     overlay && !overlaySolid
-      ? "font-mono text-sm text-white/90 hover:text-white"
-      : "font-mono text-sm text-cd-txt hover:opacity-70";
+      ? "font-display text-lg font-bold tracking-tight text-white hover:text-white/80"
+      : "font-display text-lg font-bold tracking-tight text-cd-txt hover:opacity-70 md:text-xl";
 
   const navLinkClass =
     overlay && !overlaySolid
@@ -57,7 +52,7 @@ export default function SiteHeader({
 
   const ctaClass =
     overlay && !overlaySolid
-      ? "inline-flex items-center justify-center rounded-full border border-white/80 bg-transparent px-5 py-2.5 text-xs font-semibold uppercase tracking-wide text-white transition hover:bg-white hover:text-cd-txt"
+      ? "inline-flex items-center justify-center rounded-md border border-white/80 bg-transparent px-5 py-2.5 text-xs font-semibold uppercase tracking-wide text-white transition hover:bg-white hover:text-cd-txt"
       : "pill-btn-outline";
 
   const menuBtnClass =
@@ -70,7 +65,7 @@ export default function SiteHeader({
 
   return (
     <header className={shellClass}>
-      <div className="mx-auto flex w-11/12 max-w-6xl items-center justify-between py-5">
+      <div className="mx-auto flex h-16 w-11/12 max-w-6xl items-center justify-between">
         <Link
           href="/"
           className={logoClass}

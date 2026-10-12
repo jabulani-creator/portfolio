@@ -37,7 +37,7 @@ export default function Section({
       id={id}
       className={`${padding} ${variantClasses[variant]} ${className}`}
     >
-      <div className={bleed ? "w-full" : containerClasses[variant]}>
+      <div className={`${bleed ? "w-full" : containerClasses[variant]} min-w-0`}>
         {children}
       </div>
     </section>

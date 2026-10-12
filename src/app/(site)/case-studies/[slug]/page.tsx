@@ -9,7 +9,6 @@ import { getSiteSettings } from "@/lib/content/queries/site";
 import { getDefaultSiteShell } from "@/lib/content/defaults";
 import CaseStudyMarketingView from "@/components/case-studies/CaseStudyMarketingView";
 import CaseStudyPageJsonLd from "@/components/seo/CaseStudyPageJsonLd";
-import PageBreadcrumbs from "@/components/seo/PageBreadcrumbs";
 import { buildPageMetadata } from "@/lib/seo";
 
 type Props = {
@@ -66,15 +65,6 @@ export default async function CaseStudyDetailPage({ params }: Props) {
 
   return (
     <>
-      <div className="mx-auto w-full max-w-6xl px-4 pt-6 md:px-6">
-        <PageBreadcrumbs
-          items={[
-            { name: "Home", path: "/" },
-            { name: "Case studies", path: "/case-studies" },
-            { name: caseStudy.title, path: `/case-studies/${slug}` },
-          ]}
-        />
-      </div>
       <CaseStudyPageJsonLd
         title={caseStudy.title}
         description={description}

@@ -1,27 +1,29 @@
 import Link from "next/link";
+import { LuCircleAlert } from "react-icons/lu";
 import Section from "@/components/ui/Section";
 
 const pains = [
-  "People keep asking questions that are already on our website.",
-  "We get enquiries, but too few become customers.",
-  "Customers can't easily find our location, prices, or services.",
-  "Our staff keep doing manually what a system could handle.",
-  "We're considering a new website, but we're not sure what it should actually do.",
+  "People keep asking questions that are already on your website.",
+  "Enquiries come in, but too few become customers.",
+  "Customers cannot find your location, prices, or services.",
+  "Staff keep doing by hand what a system could handle.",
+  "A new website is on the table, and nobody is sure what it should do.",
 ];
 
 export default function MirrorPainSection() {
   return (
-    <Section variant="light" className="section-rule border-y border-cd-border py-12 md:py-16">
-      <h2 className="text-xl font-bold text-cd-txt md:text-2xl">
+    <Section variant="default" className="section-rule border-y border-cd-border py-16 md:py-24">
+      <h2 className="text-2xl font-bold leading-snug text-cd-txt md:text-3xl">
         Does any of this sound familiar?
       </h2>
-      <ul className="mt-8 space-y-4">
+      <ul className="mt-10 grid gap-5 sm:grid-cols-2">
         {pains.map((line) => (
           <li
             key={line}
-            className="border-l-2 border-cd-cta/40 pl-5 text-sm leading-relaxed text-cd-shade md:text-base"
+            className="flex gap-4 rounded-xl border border-cd-border bg-white p-6 text-base leading-relaxed text-cd-txt shadow-sm"
           >
-            &ldquo;{line}&rdquo;
+            <LuCircleAlert className="mt-0.5 shrink-0 text-cd-txt" size={18} aria-hidden />
+            <span>{line}</span>
           </li>
         ))}
       </ul>

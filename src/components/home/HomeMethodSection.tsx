@@ -1,41 +1,62 @@
+import {
+  LuBlocks,
+  LuCircleHelp,
+  LuEye,
+  LuMessagesSquare,
+  LuPenLine,
+  LuPlus,
+  LuRefreshCw,
+  LuScanSearch,
+  LuSearch,
+} from "react-icons/lu";
 import Section from "@/components/ui/Section";
 
 const steps = [
-  { name: "Observe", body: "Understand the organisation." },
-  { name: "Question", body: "Challenge assumptions." },
-  { name: "Investigate", body: "Research customers, processes and context." },
-  { name: "Diagnose", body: "Find the actual problem." },
-  { name: "Design", body: "Design the experience and the solution." },
-  { name: "Build", body: "Turn it into working software." },
-  { name: "Explain", body: "Make the decisions understandable." },
-  { name: "Improve", body: "Learn from what happens next." },
+  { name: "Observe", body: "See how the organisation actually runs.", icon: LuEye },
+  { name: "Question", body: "Challenge the assumption you arrived with.", icon: LuCircleHelp },
+  { name: "Investigate", body: "Follow customers, staff, and the paperwork.", icon: LuSearch },
+  { name: "Diagnose", body: "Name the real problem.", icon: LuScanSearch },
+  { name: "Design", body: "Shape the experience and the solution.", icon: LuPenLine },
+  { name: "Build", body: "Turn it into working software.", icon: LuBlocks },
+  { name: "Explain", body: "Make the decisions understandable.", icon: LuMessagesSquare },
+  { name: "Improve", body: "Learn from what happens next.", icon: LuRefreshCw },
 ];
 
 export default function HomeMethodSection() {
   return (
-    <Section variant="light" className="section-rule border-y border-cd-border py-12 md:py-14">
-      <p className="font-mono text-[10px] uppercase tracking-wide text-cd-shade">
+    <Section variant="dark" className="py-12 md:py-16">
+      <p className="font-mono text-[10px] uppercase tracking-wide text-white/60">
         How we work
       </p>
-      <h2 className="mt-2 text-xl font-bold text-cd-txt md:text-2xl">
+      <h2 className="mt-2 text-xl font-bold text-white md:text-2xl">
         Understand. Diagnose. Design. Build. Improve.
       </h2>
-      <p className="mt-3 max-w-2xl text-sm text-cd-shade">
-        We don&apos;t take an order and start coding. We find the problem, then
-        design and build the thing that actually fixes it.
+      <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/70">
+        You do not pick a package. We name the problem, then build the thing that fixes it.
       </p>
-      <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {steps.map((step, i) => (
-          <li key={step.name} className="rounded-lg border border-cd-border bg-white p-4">
-            <p className="font-mono text-[10px] text-cd-shade">
-              {String(i + 1).padStart(2, "0")}
-            </p>
-            <p className="mt-2 font-semibold text-cd-txt">{step.name}</p>
-            <p className="mt-1 text-xs leading-relaxed text-cd-shade">{step.body}</p>
-          </li>
-        ))}
-      </ol>
-      <p className="mt-8 max-w-2xl text-sm font-medium text-cd-txt">
+      <div className="mt-8 divide-y divide-white/15 border-y border-white/15">
+        {steps.map((step, i) => {
+          const Icon = step.icon;
+          return (
+            <details key={step.name} className="group">
+              <summary className="flex cursor-pointer list-none items-center gap-4 py-4 [&::-webkit-details-marker]:hidden">
+                <Icon size={16} className="shrink-0 text-white" aria-hidden />
+                <span className="font-mono text-[10px] text-white/50">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="flex-1 font-semibold text-white">{step.name}</span>
+                <LuPlus
+                  size={16}
+                  className="shrink-0 text-white/50 transition group-open:rotate-45"
+                  aria-hidden
+                />
+              </summary>
+              <p className="pb-4 pl-7 text-sm text-white/70">{step.body}</p>
+            </details>
+          );
+        })}
+      </div>
+      <p className="mx-auto mt-16 max-w-4xl text-balance text-center font-display text-3xl font-bold leading-snug tracking-tight text-white md:text-5xl">
         If people do the same thing repeatedly, the system should probably do it.
       </p>
     </Section>

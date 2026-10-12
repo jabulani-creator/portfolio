@@ -36,7 +36,7 @@ export default function HomeFinalCtaSection({ primaryCta, contact }: Props) {
           <p className="mt-3 text-sm text-white/70">Let&apos;s investigate it.</p>
           <Link
             href="/digital-experience-diagnostic"
-            className="mt-6 inline-flex items-center justify-center rounded-full border border-white px-5 py-2.5 text-xs font-semibold uppercase tracking-wide text-white transition hover:bg-white hover:text-cd-txt"
+            className="mt-6 inline-flex items-center justify-center rounded-md border border-white px-5 py-2.5 text-xs font-semibold uppercase tracking-wide text-white transition hover:bg-white hover:text-cd-txt"
           >
             Request a digital diagnostic
           </Link>

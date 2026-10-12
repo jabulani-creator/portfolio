@@ -1,11 +1,11 @@
 import type { NavigationItem, PrimaryCta } from "../../../types/SiteSettings";
 
 export const FIRM_NAVIGATION: NavigationItem[] = [
-  { label: "Services", href: "/services", order: 1 },
-  { label: "Work", href: "/case-studies", order: 2 },
+  { label: "What we do", href: "/services", order: 1 },
+  { label: "Our work", href: "/case-studies", order: 2 },
   { label: "Insights", href: "/insights", order: 3 },
   { label: "How we work", href: "/how-i-work", order: 4 },
-  { label: "About", href: "/about", order: 5 },
+  { label: "Who we are", href: "/about", order: 5 },
 ];
 
 const STALE_LABELS = new Set([
@@ -13,6 +13,9 @@ const STALE_LABELS = new Set([
   "How I Work",
   "Contact",
   "Start",
+  "Services",
+  "Work",
+  "About",
 ]);
 
 /** Published Site Settings can still carry the old menu. Replace that set. */

@@ -33,7 +33,7 @@ export const SERVICES: ServicePage[] = [
   {
     slug: "digital-diagnostics",
     index: "01",
-    title: "Digital diagnostics",
+    title: "System reviews",
     promise: "Understand the problem before spending money fixing it.",
     definition:
       "A structured investigation into how customers discover an organisation, how work actually moves inside it, and where that experience is breaking down.",
@@ -89,7 +89,7 @@ export const SERVICES: ServicePage[] = [
   {
     slug: "brand-and-identity",
     index: "02",
-    title: "Brand and digital identity",
+    title: "Design & branding",
     promise: "Build a brand people can recognise and trust.",
     definition:
       "How an organisation explains itself, looks consistent, and shows up everywhere a customer might meet it — not a logo on its own.",
@@ -142,7 +142,7 @@ export const SERVICES: ServicePage[] = [
   {
     slug: "digital-experience",
     index: "03",
-    title: "Digital experience",
+    title: "Websites & apps",
     promise: "Help people find you, understand you, and take the next step.",
     definition:
       "The websites, landing pages, and journeys that turn a visit into a clear decision — enquire, book, visit, or join.",
@@ -248,7 +248,7 @@ export const SERVICES: ServicePage[] = [
   {
     slug: "automation-and-ai",
     index: "05",
-    title: "Automation and AI",
+    title: "Automation & AI",
     promise: "Make repetitive work disappear.",
     definition:
       "Software that takes the repeated steps — notify, file, compile, route, answer the same question — so people spend time on judgement, not copying.",

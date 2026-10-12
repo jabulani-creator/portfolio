@@ -324,28 +324,10 @@ function buildDeepDiveFromV1(study: CaseStudy): CaseStudyDeepDive | undefined {
 /** Map legacy CMS + code fallbacks into v2 fields (does not mutate input). */
 export function migrateCaseStudyV1ToV2(study: CaseStudy): CaseStudyV2Fields {
   const existing = study as CaseStudy & CaseStudyV2Fields;
-  if (hasV2StoryContent(existing)) {
-    return {
-      layout: existing.layout ?? (study.useMarketingPageLayout === false ? "legacy" : "marketing"),
-      heroSubtitle: existing.heroSubtitle,
-      deliverables: existing.deliverables,
-      challenge: existing.challenge,
-      platformColumns: existing.platformColumns,
-      whatBuilt: existing.whatBuilt,
-      storyBeforeAfter: existing.storyBeforeAfter,
-      approach: existing.approach,
-      storyThreads: existing.storyThreads,
-      proofMedia: existing.proofMedia,
-      outcomes: existing.outcomes,
-      deepDive: existing.deepDive,
-      featuresSectionTitle: existing.featuresSectionTitle,
-    };
-  }
-
   const mp = study.marketingPage;
   const fallback = CASE_STUDY_MARKETING_FALLBACK[study.slug];
 
-  return {
+  const filled: CaseStudyV2Fields = {
     layout: study.useMarketingPageLayout === false ? "legacy" : "marketing",
     heroSubtitle:
       mp?.heroSubtitle?.trim() ||
@@ -397,6 +379,33 @@ export function migrateCaseStudyV1ToV2(study: CaseStudy): CaseStudyV2Fields {
     deepDive: buildDeepDiveFromV1(study),
     featuresSectionTitle:
       mp?.featuresSectionTitle?.trim() || fallback?.experiencesTitle,
+  };
+
+  if (!hasV2StoryContent(existing)) return filled;
+
+  return {
+    ...filled,
+    layout: existing.layout ?? filled.layout,
+    heroSubtitle: existing.heroSubtitle?.trim() || filled.heroSubtitle,
+    deliverables: existing.deliverables?.filter(Boolean).length
+      ? existing.deliverables
+      : filled.deliverables,
+    challenge: existing.challenge?.headline?.trim() ? existing.challenge : filled.challenge,
+    platformColumns: existing.platformColumns?.length
+      ? existing.platformColumns
+      : filled.platformColumns,
+    whatBuilt: existing.whatBuilt?.some((row) => row.title?.trim() && row.body?.trim())
+      ? existing.whatBuilt
+      : filled.whatBuilt,
+    storyBeforeAfter: existing.storyBeforeAfter?.items?.length
+      ? existing.storyBeforeAfter
+      : filled.storyBeforeAfter,
+    approach: existing.approach?.steps?.length ? existing.approach : filled.approach,
+    storyThreads: existing.storyThreads?.length ? existing.storyThreads : filled.storyThreads,
+    proofMedia: existing.proofMedia?.length ? existing.proofMedia : filled.proofMedia,
+    outcomes: existing.outcomes?.length ? existing.outcomes : filled.outcomes,
+    deepDive: existing.deepDive || filled.deepDive,
+    featuresSectionTitle: existing.featuresSectionTitle?.trim() || filled.featuresSectionTitle,
   };
 }
 

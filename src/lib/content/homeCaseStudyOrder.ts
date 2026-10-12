@@ -11,5 +11,5 @@ export function orderHomeCaseStudies(studies: CaseStudy[]): CaseStudy[] {
   for (const study of studies) {
     if (!ordered.some((s) => s.slug === study.slug)) ordered.push(study);
   }
-  return ordered.slice(0, 4);
+  return ordered.slice(0, 7);
 }

@@ -7,7 +7,7 @@ type Props = {
 
 export default function CaseStudyExperiencesTable({ marketing }: Props) {
   return (
-    <CaseStudyMarketingSection title={marketing.experiencesTitle} eyebrow="Platform">
+    <CaseStudyMarketingSection id="cs-solution" title={marketing.experiencesTitle} eyebrow="The solution">
       <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))]">
         {marketing.experiences.map((col, index) => (
           <article key={col.label} className="studio-card flex flex-col">

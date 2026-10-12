@@ -133,7 +133,8 @@ const caseStudy = {
       title: "One-line thesis",
       type: "string",
       group: "overview",
-      description: "Subtitle under the project title on the case study page",
+      description:
+        "Public headline. One outcome a buyer can understand: who it was for, and what it helps them do. The client name is shown separately. Do not invent metrics.",
     },
     {
       name: "strategicThesis",

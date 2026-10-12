@@ -58,9 +58,9 @@ export default function ProblemStoryCatalogCard({
   return (
     <Link
       href={story.href}
-      className="group relative flex min-h-full flex-col border-l border-cd-border px-4 py-2 first:border-l-0 md:px-6"
+      className="group relative flex min-h-full flex-col px-2 py-2"
     >
-      <div className="mx-auto flex w-full max-w-[220px] flex-1 flex-col">
+      <div className="flex w-full flex-1 flex-col">
         <div className="relative mx-auto aspect-square w-[min(100%,200px)]">
           <div className="absolute inset-0 rounded-full bg-cd-bck2 shadow-[0_12px_40px_rgba(0,0,0,0.08)] ring-1 ring-cd-border transition group-hover:shadow-[0_16px_48px_rgba(0,0,0,0.1)]">
             {story.cardImageUrl ? (
@@ -83,10 +83,10 @@ export default function ProblemStoryCatalogCard({
         <p className="mt-8 font-mono text-[10px] uppercase tracking-wide text-cd-shade">
           — {story.eyebrow}
         </p>
-        <h3 className="mt-2 font-display text-lg font-bold leading-snug text-cd-txt md:text-xl">
+        <h3 className="mt-3 font-display text-lg font-bold leading-snug text-cd-txt md:text-xl">
           {story.title}
         </h3>
-        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-cd-shade">
+        <p className="mt-3 text-base leading-relaxed text-cd-shade">
           {story.hook}
         </p>
       </div>

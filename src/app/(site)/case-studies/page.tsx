@@ -20,21 +20,32 @@ function WorkGroup({
   eyebrow,
   description,
   studies,
+  tone = "gray",
 }: {
   title: string;
   eyebrow: string;
   description: string;
   studies: CaseStudy[];
+  tone?: "gray" | "dark";
 }) {
   if (!studies.length) return null;
+  const dark = tone === "dark";
   return (
-    <Section variant="light" bleed className="pb-16 last:pb-20">
+    <Section variant={dark ? "dark" : "default"} bleed className="py-16 last:pb-20">
       <div className="mx-auto w-11/12 max-w-6xl">
-        <p className="studio-eyebrow">{eyebrow}</p>
-        <h2 className="mt-3 font-display text-2xl font-bold text-cd-txt md:text-3xl">
+        <p className={dark ? "studio-eyebrow text-white/60" : "studio-eyebrow"}>
+          {eyebrow}
+        </p>
+        <h2
+          className={`mt-3 font-display text-2xl font-bold md:text-3xl ${
+            dark ? "text-white" : "text-cd-txt"
+          }`}
+        >
           {title}
         </h2>
-        <p className="studio-body mt-4 max-w-2xl">{description}</p>
+        <p className={`mt-4 max-w-2xl ${dark ? "text-[15px] leading-relaxed text-white/75 md:text-base" : "studio-body"}`}>
+          {description}
+        </p>
         <div className="mt-10 space-y-12 md:space-y-16">
           {studies.map((study) => {
             const teaser = getHomeCaseTeaser(study.slug);
@@ -62,7 +73,7 @@ export default async function CaseStudiesPage() {
         <p className="studio-eyebrow">Work</p>
         <h1 className="studio-headline mt-4">Investigations & builds</h1>
         <p className="studio-body mt-6 max-w-2xl">
-          Case studies show how I think. Builds show what shipped. Each entry
+          Case studies show how we think. Builds show what we shipped. Each entry
           starts with a business problem — not a service list.
         </p>
       </Section>
@@ -70,10 +81,11 @@ export default async function CaseStudiesPage() {
       {caseStudies.length > 0 ? (
         <>
           <WorkGroup
-            eyebrow="Case studies"
+            eyebrow="Investigations"
             title="Businesses investigated"
             description="Diagnostics and strategy work — friction mapped before anything was built."
             studies={investigations}
+            tone="dark"
           />
           <WorkGroup
             eyebrow="Builds"

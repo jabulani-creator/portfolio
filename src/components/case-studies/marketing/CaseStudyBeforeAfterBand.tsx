@@ -6,36 +6,29 @@ type Props = {
 };
 
 export default function CaseStudyBeforeAfterBand({ marketing }: Props) {
+  const rows = marketing.whatChanged
+    .map((row) => ({ before: row.before.trim(), after: row.after.trim() }))
+    .filter((row) => row.before && row.after)
+    .slice(0, 3);
+
+  if (!rows.length) return null;
+
   return (
-    <CaseStudyMarketingSection eyebrow="Shift" title="Before and after">
-      <div className="studio-card grid gap-10 md:grid-cols-2">
-        <div>
-          <p className="studio-eyebrow">Before</p>
-          <ul className="mt-4 space-y-3">
-            {marketing.beforeColumn.map((item) => (
-              <li
-                key={item}
-                className="border-l border-cd-border pl-4 text-sm leading-relaxed text-cd-shade"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <p className="studio-eyebrow">After</p>
-          <ul className="mt-4 space-y-3">
-            {marketing.afterColumn.map((item) => (
-              <li
-                key={item}
-                className="border-l-2 border-cd-txt pl-4 text-sm font-medium leading-relaxed text-cd-txt"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+    <CaseStudyMarketingSection eyebrow="The shift" title="Before and after">
+      <ul className="divide-y divide-cd-border overflow-hidden rounded-xl border border-cd-border bg-white">
+        {rows.map((row) => (
+          <li key={row.before} className="grid gap-4 p-6 md:grid-cols-2 md:gap-10 md:p-8">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cd-shade">Before</p>
+              <p className="mt-2 text-base leading-relaxed text-cd-shade">{row.before}</p>
+            </div>
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cd-txt">Delivered</p>
+              <p className="mt-2 text-base leading-relaxed text-cd-txt">{row.after}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </CaseStudyMarketingSection>
   );
 }

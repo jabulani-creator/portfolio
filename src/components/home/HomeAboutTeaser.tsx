@@ -3,14 +3,14 @@ import Section from "@/components/ui/Section";
 
 export default function HomeAboutTeaser() {
   return (
-    <Section variant="default" className="py-12 md:py-14">
+    <Section variant="default" className="py-16 md:py-24">
       <p className="font-mono text-[10px] uppercase tracking-wide text-cd-shade">
         The firm
       </p>
       <h2 className="mt-2 font-display text-2xl font-bold text-cd-txt">
         Jabulani Digital
       </h2>
-      <p className="mt-4 max-w-2xl text-sm leading-relaxed text-cd-shade md:text-base">
+      <p className="mt-6 max-w-2xl text-base leading-relaxed text-cd-shade">
         Jabulani is a software engineer and digital problem solver based in Lusaka.
         The business is Jabulani Digital — software, design, and customer experience,
         used to diagnose problems and build the systems that solve them.

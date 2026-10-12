@@ -67,6 +67,8 @@ export const caseStudyV2Fields = [
     title: "Delivered (pills)",
     type: "array",
     group: "story",
+    description:
+      "Capabilities that actually shipped. Up to three appear under What we delivered. Do not list hoped-for benefits.",
     of: [{ type: "string" }],
   },
   {
@@ -74,13 +76,22 @@ export const caseStudyV2Fields = [
     title: "The challenge",
     type: "object",
     group: "story",
+    description:
+      "The documented problem. The headline and up to three signals appear in At a glance. Leave them empty rather than inventing a result.",
     fields: [
-      { name: "headline", title: "Headline", type: "text", rows: 2 },
+      {
+        name: "headline",
+        title: "Headline",
+        type: "text",
+        rows: 2,
+        description: "One or two sentences on the specific need. Not a metric.",
+      },
       { name: "body", title: "Body (optional)", type: "text", rows: 3 },
       {
         name: "signals",
         title: "Signals (tags)",
         type: "array",
+        description: "Specific pains. The open page shows the first three.",
         of: [{ type: "string" }],
       },
     ],
@@ -133,6 +144,8 @@ export const caseStudyV2Fields = [
             title: "Screenshot",
             type: "image",
             options: { hotspot: true },
+            description:
+              "A real product screen only. The first image is the hero. A second image starts the gallery. Do not upload mockups or photos of people as the product.",
             fields: [{ name: "alt", title: "Alt", type: "string" }],
           },
         ],
@@ -144,6 +157,8 @@ export const caseStudyV2Fields = [
     title: "Before and after",
     type: "object",
     group: "story",
+    description:
+      "Documented shift, not a measured result, unless you have evidence. The open page shows three rows a side. Further rows stay in Behind the build.",
     fields: [
       { name: "headline", title: "Headline", type: "string" },
       {

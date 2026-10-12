@@ -12,15 +12,15 @@ export default function HomeNameStrip({ caseStudies }: Props) {
 
   return (
     <Section variant="light" className="section-rule border-y border-cd-border !py-8">
-      <p className="text-center font-mono text-[10px] uppercase tracking-[0.18em] text-cd-shade">
+      <p className="text-center font-mono text-[11px] uppercase tracking-[0.22em] text-cd-shade">
         Organisations we have worked with
       </p>
-      <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+      <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
         {caseStudies.map((study) => (
           <li key={study._id}>
             <Link
               href={`/case-studies/${study.slug}`}
-              className="font-display text-lg font-bold text-cd-txt hover:underline"
+              className="font-display text-xl font-bold tracking-tight text-cd-txt hover:underline md:text-2xl"
             >
               {study.title}
             </Link>

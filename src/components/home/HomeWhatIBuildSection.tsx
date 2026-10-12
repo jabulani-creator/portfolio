@@ -1,73 +1,141 @@
 import Link from "next/link";
+import {
+  LuFingerprint,
+  LuMonitorSmartphone,
+  LuPlus,
+  LuScanSearch,
+  LuWorkflow,
+  LuZap,
+} from "react-icons/lu";
 import Section from "@/components/ui/Section";
 
 const services = [
   {
-    index: "01",
-    title: "Digital diagnostics",
-    body: "Before you build, understand what is actually broken — customer journeys, websites, processes, and where information gets stuck.",
-    outcome: "Findings, recommendations, and a roadmap.",
+    title: "System reviews",
     href: "/services/digital-diagnostics",
-    link: "About diagnostics",
+    icon: LuScanSearch,
+    points: [
+      "Name what is actually broken",
+      "Follow the customer and the staff path",
+      "Leave with a roadmap, not a guess",
+    ],
   },
   {
-    index: "02",
-    title: "Brand & digital identity",
-    body: "A brand people can recognise and trust — positioning, visual identity, and how the organisation shows up on the web, Google, and WhatsApp.",
-    outcome: "Launch or rebrand as a system, not a logo.",
+    title: "Design & branding",
     href: "/services/brand-and-identity",
-    link: "About brand and identity",
+    icon: LuFingerprint,
+    points: [
+      "Say who you are in one clear way",
+      "Look the same on the web, Google, and WhatsApp",
+      "Build trust before the first enquiry",
+    ],
   },
   {
-    index: "03",
-    title: "Digital experience",
-    body: "Websites and journeys that help people find the organisation, understand the offer, and take the next step.",
-    outcome: "A digital front door, not a brochure.",
+    title: "Websites & apps",
     href: "/services/digital-experience",
-    link: "About digital experience",
+    icon: LuMonitorSmartphone,
+    points: [
+      "Help people find you",
+      "Make the offer understandable",
+      "Give them one obvious next step",
+    ],
   },
   {
-    index: "04",
     title: "Business software",
-    body: "When spreadsheets, WhatsApp and paper are no longer enough, we build the system around how the organisation actually works.",
-    outcome: "Portals, dashboards, registration, reporting, workflows.",
     href: "/services/business-software",
-    link: "About business software",
+    icon: LuWorkflow,
+    points: [
+      "Retire the spreadsheet and the paper chase",
+      "Match how the work already happens",
+      "Give staff a system they will actually use",
+    ],
   },
   {
-    index: "05",
     title: "Automation & AI",
-    body: "If people repeatedly do the same thing, we ask whether the system should do it instead — notifications, reporting, enquiry, and document work.",
-    outcome: "Less repetitive work. Clearer service.",
     href: "/services/automation-and-ai",
-    link: "About automation and AI",
+    icon: LuZap,
+    points: [
+      "Find the task people repeat",
+      "Let the system run that loop",
+      "Keep people for the judgment",
+    ],
   },
 ];
 
+function ServiceBody({
+  points,
+  href,
+}: {
+  points: string[];
+  href: string;
+}) {
+  return (
+    <>
+      <ul className="mt-4 space-y-3 text-base leading-relaxed text-cd-shade">
+        {points.map((point) => (
+          <li key={point} className="flex gap-2">
+            <span aria-hidden className="text-cd-txt">
+              ·
+            </span>
+            <span>{point}</span>
+          </li>
+        ))}
+      </ul>
+      <Link
+        href={href}
+        className="mt-4 inline-block text-sm font-semibold text-cd-txt underline-offset-4 hover:underline"
+      >
+        Read more →
+      </Link>
+    </>
+  );
+}
+
 export default function HomeWhatIBuildSection() {
   return (
-    <Section id="services" variant="light" className="section-rule border-y border-cd-border py-12 md:py-16">
+    <Section id="services" variant="default" className="section-rule border-y border-cd-border py-16 md:py-24">
       <p className="font-mono text-[10px] uppercase tracking-wide text-cd-shade">
         What we do
       </p>
-      <h2 className="mt-2 max-w-2xl text-xl font-bold text-cd-txt md:text-2xl">
-        Five ways we help an organisation work better.
+      <h2 className="mt-3 max-w-2xl text-2xl font-bold leading-snug text-cd-txt md:text-3xl">
+        Five ways your work gets easier.
       </h2>
-      <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {services.map((item) => (
-          <article key={item.title} className="studio-card flex flex-col">
-            <p className="font-mono text-[10px] text-cd-shade">{item.index}</p>
-            <h3 className="mt-2 text-sm font-bold text-cd-txt">{item.title}</h3>
-            <p className="mt-2 flex-1 text-sm leading-relaxed text-cd-shade">{item.body}</p>
-            <p className="mt-3 text-xs font-medium text-cd-txt">{item.outcome}</p>
-            <Link
-              href={item.href}
-              className="mt-4 text-sm font-semibold text-cd-txt underline-offset-4 hover:underline"
-            >
-              {item.link} →
-            </Link>
-          </article>
-        ))}
+
+      <div className="mt-6 divide-y divide-cd-border border-y border-cd-border md:hidden">
+        {services.map((item) => {
+          const Icon = item.icon;
+          return (
+            <details key={item.title} className="group py-1">
+              <summary className="flex cursor-pointer list-none items-center gap-3 py-3 [&::-webkit-details-marker]:hidden">
+                <Icon size={18} className="shrink-0 text-cd-txt" aria-hidden />
+                <span className="flex-1 font-semibold text-cd-txt">{item.title}</span>
+                <LuPlus
+                  size={16}
+                  className="shrink-0 text-cd-shade transition group-open:rotate-45"
+                  aria-hidden
+                />
+              </summary>
+              <div className="pb-4 pl-7">
+                <ServiceBody points={item.points} href={item.href} />
+              </div>
+            </details>
+          );
+        })}
+      </div>
+
+      <div className="mt-10 hidden gap-6 md:grid md:grid-cols-2 lg:grid-cols-3">
+        {services.map((item) => {
+          const Icon = item.icon;
+          return (
+            <article key={item.title} className="studio-card flex flex-col transition hover:-translate-y-0.5 hover:border-cd-txt">
+              <Icon size={18} className="text-cd-txt" aria-hidden />
+              <h3 className="mt-4 text-lg font-bold text-cd-txt">{item.title}</h3>
+              <div className="flex-1">
+                <ServiceBody points={item.points} href={item.href} />
+              </div>
+            </article>
+          );
+        })}
       </div>
     </Section>
   );

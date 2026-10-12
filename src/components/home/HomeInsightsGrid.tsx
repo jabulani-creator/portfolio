@@ -7,12 +7,12 @@ type Props = {
 };
 
 export default function HomeInsightsGrid({ insights }: Props) {
-  const items = insights.slice(0, 4);
+  const items = insights.slice(0, 8);
   if (!items.length) return null;
 
   return (
-    <Section variant="light" className="section-rule border-y border-cd-border py-12 md:py-16">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <Section variant="default" className="section-rule border-y border-cd-border py-16 md:py-24">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4 md:mb-8">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-wide text-cd-shade">
             Insights
@@ -28,18 +28,24 @@ export default function HomeInsightsGrid({ insights }: Props) {
           All notes →
         </Link>
       </div>
-      <ul className="grid gap-4 md:grid-cols-2">
+      <p className="mb-3 font-mono text-[10px] uppercase tracking-wide text-cd-shade md:hidden">
+        Swipe
+      </p>
+      <ul className="flex w-full min-w-0 max-w-full snap-x snap-mandatory gap-6 overflow-x-auto pb-2 md:grid md:snap-none md:grid-cols-2 md:overflow-visible md:pb-0 lg:grid-cols-3">
         {items.map((article) => (
-          <li key={article.slug}>
+          <li
+            key={article.slug}
+            className="w-[85%] shrink-0 snap-start md:w-auto md:min-w-0 md:shrink"
+          >
             <Link
               href={`/insights/${article.slug}`}
-              className="studio-card block h-full transition hover:border-cd-txt"
+              className="studio-card block h-full break-words transition hover:border-cd-txt"
             >
               <p className="font-mono text-[10px] uppercase tracking-wide text-cd-shade">
                 {article.category}
               </p>
-              <h3 className="mt-2 font-display text-xl font-bold text-cd-txt">{article.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-cd-shade">{article.summary}</p>
+              <h3 className="mt-3 font-display text-xl font-bold leading-snug text-cd-txt">{article.title}</h3>
+              <p className="mt-4 text-base leading-relaxed text-cd-shade">{article.summary}</p>
             </Link>
           </li>
         ))}

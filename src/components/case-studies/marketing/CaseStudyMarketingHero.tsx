@@ -1,75 +1,157 @@
 import Image from "next/image";
 import Link from "next/link";
+import PageBreadcrumbs from "@/components/seo/PageBreadcrumbs";
+import type { PrimaryCta as PrimaryCtaType } from "../../../../types/SiteSettings";
 import type CaseStudy from "../../../../types/CaseStudy";
-import type { CaseStudyPageModel } from "../../../../types/CaseStudyV2";
+import type { CaseStudyPageModel, CaseStudyWhatBuiltSection } from "../../../../types/CaseStudyV2";
 
 type Props = {
   caseStudy: CaseStudy;
   marketing: CaseStudyPageModel;
+  product?: CaseStudyWhatBuiltSection;
+  primaryCta?: PrimaryCtaType;
+  showSolutionLink?: boolean;
+  imageFit?: "contain" | "cover";
 };
 
-export default function CaseStudyMarketingHero({ caseStudy, marketing }: Props) {
-  return (
-    <>
-      <header className="relative min-h-[min(72vh,760px)] w-full overflow-hidden bg-cd-txt">
-        {caseStudy.heroImage ? (
-          <>
-            <Image
-              src={caseStudy.heroImage}
-              alt={caseStudy.heroImageAlt?.trim() || caseStudy.title}
-              fill
-              priority
-              className="object-cover object-top"
-              sizes="100vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-cd-txt via-cd-txt/70 to-cd-txt/35" />
-          </>
-        ) : (
-          <div className="absolute inset-0 bg-cd-txt" aria-hidden />
-        )}
+function shortHeadline(subtitle: string | undefined, thesis: string | undefined, title: string) {
+  const candidate = subtitle?.trim();
+  if (candidate && candidate.length <= 90) return candidate;
+  const line = thesis?.trim();
+  if (line && line.length <= 90) return line;
+  return title;
+}
 
-        <div className="relative z-10 mx-auto flex min-h-[min(72vh,760px)] w-11/12 max-w-6xl flex-col justify-end pb-12 pt-28 md:pb-16 md:pt-32">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">
-            Case study
-          </p>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight text-white md:text-5xl lg:text-6xl">
-            {caseStudy.title}
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg font-medium leading-snug text-white/90 md:text-xl">
-            {marketing.heroSubtitle}
-          </p>
-          <p className="mt-4 font-mono text-[10px] uppercase tracking-wide text-white/55 md:text-xs">
-            {marketing.roleLine}
-          </p>
+export default function CaseStudyMarketingHero({
+  caseStudy,
+  marketing,
+  product,
+  primaryCta,
+  showSolutionLink = false,
+  imageFit = "contain",
+}: Props) {
+  const thesis = caseStudy.oneLineThesis?.trim();
+  const headline = shortHeadline(marketing.heroSubtitle, thesis, caseStudy.title);
+  const client = caseStudy.clientLabel?.trim();
+  const setting = caseStudy.contextSummary?.trim();
+  const eyebrow = [client, setting].filter(Boolean).join(" · ") || "Case study";
+  const facts = [caseStudy.period?.trim()].filter((fact): fact is string => Boolean(fact));
+  const crumbs = [
+    { name: "Home", path: "/" },
+    { name: "Case studies", path: "/case-studies" },
+    { name: caseStudy.title, path: `/case-studies/${caseStudy.slug}` },
+  ];
+  const imageAlt = product?.imageAlt?.trim() || product?.caption?.trim() || product?.title || headline;
+  const meta = (
+    <>
+      {marketing.roleLine.trim() && (
+        <p className="mt-6 max-w-2xl text-sm leading-relaxed text-cd-shade">{marketing.roleLine}</p>
+      )}
+      {(facts.length > 0 || caseStudy.liveUrl) && (
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          {facts.map((fact) => (
+            <span
+              key={fact}
+              className="rounded-md border border-cd-border bg-white px-3 py-1.5 text-sm text-cd-shade"
+            >
+              {fact}
+            </span>
+          ))}
           {caseStudy.liveUrl && (
             <Link
               href={caseStudy.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-flex w-fit rounded-full border border-white/40 px-5 py-2.5 text-xs font-semibold uppercase tracking-wide text-white transition hover:bg-white hover:text-cd-txt"
+              className="pill-btn-outline"
             >
               Visit live site ↗
             </Link>
           )}
         </div>
-      </header>
-
-      <div className="border-b border-cd-border bg-cd-bck2">
-        <div className="mx-auto w-11/12 max-w-6xl py-12 md:py-14">
-          <p className="studio-body max-w-2xl">{marketing.heroContext}</p>
-          <p className="studio-eyebrow mt-8">Delivered</p>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {marketing.builtPills.map((pill) => (
-              <li
-                key={pill}
-                className="rounded-full border border-cd-border bg-white px-4 py-2 text-xs font-medium text-cd-txt"
-              >
-                {pill}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      )}
     </>
+  );
+
+  return (
+    <header className="bg-cd-bck2 text-cd-txt">
+      {product?.imageUrl && (
+        <div className="relative min-h-[calc(100dvh-4rem)] md:hidden">
+          <Image
+            src={product.imageUrl}
+            alt={imageAlt}
+            fill
+            priority
+            className="object-cover object-center"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20" />
+          <div className="relative flex min-h-[calc(100dvh-4rem)] flex-col justify-end px-[4.5%] pb-24 pt-8 text-white">
+            <PageBreadcrumbs items={crumbs} tone="onDark" />
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/75">{eyebrow}</p>
+            <h1 className="mt-3 max-w-3xl font-display text-3xl font-bold leading-snug tracking-tight text-white">
+              {headline}
+            </h1>
+            {(primaryCta?.href || showSolutionLink) && (
+              <div className="mt-8 flex flex-col gap-3">
+                {primaryCta?.href && (
+                  <Link href={primaryCta.href} className="pill-btn-inverse w-full text-center">
+                    Discuss a similar project
+                  </Link>
+                )}
+                {showSolutionLink && (
+                  <a
+                    href="#cs-solution"
+                    className="inline-flex w-full items-center justify-center rounded-md border border-white px-5 py-2.5 text-center text-xs font-semibold uppercase tracking-wide text-white"
+                  >
+                    Explore the solution
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+      {product?.imageUrl && <div className="mx-auto w-11/12 max-w-6xl py-8 md:hidden">{meta}</div>}
+      <div className={`mx-auto w-11/12 max-w-6xl pb-16 pt-8 md:pb-20 md:pt-14 ${product?.imageUrl ? "hidden md:block" : ""}`}>
+        <PageBreadcrumbs items={crumbs} />
+        <p className="studio-eyebrow">{eyebrow}</p>
+        <h1 className="mt-3 max-w-3xl font-display text-3xl font-bold leading-snug tracking-tight text-cd-txt md:text-5xl">
+          {headline}
+        </h1>
+        {(primaryCta?.href || showSolutionLink) && (
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            {primaryCta?.href && (
+              <Link href={primaryCta.href} className="pill-btn shrink-0">
+                Discuss a similar project
+              </Link>
+            )}
+            {showSolutionLink && (
+              <a href="#cs-solution" className="pill-btn-outline shrink-0">
+                Explore the solution
+              </a>
+            )}
+          </div>
+        )}
+        {product?.imageUrl && (
+          <figure className="mt-10">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-cd-border bg-white shadow-sm">
+              <Image
+                src={product.imageUrl}
+                alt={imageAlt}
+                fill
+                className={imageFit === "cover" ? "object-cover object-center" : "object-contain object-top"}
+                sizes="(max-width: 1152px) 92vw, 1152px"
+              />
+            </div>
+            {(product.caption?.trim() || product.title?.trim()) && (
+              <figcaption className="mt-3 text-sm text-cd-shade">
+                {product.caption?.trim() || product.title}
+              </figcaption>
+            )}
+          </figure>
+        )}
+        {meta}
+      </div>
+    </header>
   );
 }

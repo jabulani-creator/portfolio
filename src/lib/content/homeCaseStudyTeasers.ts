@@ -31,9 +31,19 @@ export const HOME_CASE_TEASERS: Record<string, HomeCaseTeaser> = {
     headline: "A destination business with untapped digital demand.",
     badge: "PLATFORM",
   },
+  roadstar: {
+    visualTitle: "Driving school platform",
+    cardLine: "Courses, fees, and a staff CMS instead of another Facebook thread.",
+    selectedHeadline: "From Facebook interest to one enrolment front door.",
+    selectedBody:
+      "A Lusaka driving school with a public site for class, package, fee, and branch — and a dashboard so the owner can keep that offer current.",
+    roleLine: "Strategy · UX · Full-stack development",
+    headline: "One place that answers the enrolment questions Facebook never could.",
+    badge: "PLATFORM",
+  },
 };
 
-export const HOME_CASE_STUDY_ORDER = ["emmasdale-sda-church", "nikwisa"] as const;
+export const HOME_CASE_STUDY_ORDER = ["emmasdale-sda-church", "nikwisa", "roadstar"] as const;
 
 export function getHomeCaseTeaser(slug: string): HomeCaseTeaser | undefined {
   return HOME_CASE_TEASERS[slug];

@@ -4,6 +4,7 @@ import HowIWorkContent from "../../../types/HowIWork";
 import FounderProfile from "../../../types/FounderProfile";
 import RetainerOffer from "../../../types/RetainerOffer";
 import CaseStudy from "../../../types/CaseStudy";
+import { FIRM_NAVIGATION } from "./navigation";
 import {
   emmasdaleEvidence,
   nikwisaEvidence,
@@ -18,15 +19,9 @@ export function getDefaultSiteShell(): SiteSettings {
     _id: "default",
     siteTitle: "Jabulani Digital",
     categoryHeadline:
-      "We diagnose, design and build digital systems that solve real organisational problems.",
+      "Digital systems that stop the work from breaking, so you can serve more customers.",
     homepageVariant: "diagnostic",
-    navigation: [
-      { label: "Services", href: "/services", order: 1 },
-      { label: "Work", href: "/case-studies", order: 2 },
-      { label: "Insights", href: "/insights", order: 3 },
-      { label: "How we work", href: "/how-i-work", order: 4 },
-      { label: "About", href: "/about", order: 5 },
-    ],
+    navigation: FIRM_NAVIGATION,
     primaryCta: {
       label: "Start a conversation",
       href: "/start-a-project",

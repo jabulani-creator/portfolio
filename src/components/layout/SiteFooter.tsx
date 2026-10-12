@@ -47,10 +47,10 @@ export default function SiteFooter({
               </a>
             )}
             <Link href="/services" className="hover:text-cd-txt">
-              Services
+              What we do
             </Link>
             <Link href="/case-studies" className="hover:text-cd-txt">
-              Work
+              Our work
             </Link>
             <Link href="/insights" className="hover:text-cd-txt">
               Insights
@@ -59,7 +59,7 @@ export default function SiteFooter({
               How we work
             </Link>
             <Link href="/about" className="hover:text-cd-txt">
-              About
+              Who we are
             </Link>
           </div>
         </div>
